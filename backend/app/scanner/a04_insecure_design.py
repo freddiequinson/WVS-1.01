@@ -1,7 +1,6 @@
 import asyncio
 import re
 
-from bs4 import BeautifulSoup
 
 from app.scanner.base import BaseScannerModule, FindingData
 from app.scanner.severity import Confidence, Severity
@@ -120,7 +119,7 @@ class InsecureDesignScanner(BaseScannerModule):
                 if re.search(pattern, body, re.IGNORECASE):
                     findings.append(self._finding(
                         severity=Severity.MEDIUM,
-                        title=f"Stack Trace/Debug Info Disclosed in Error Response",
+                        title="Stack Trace/Debug Info Disclosed in Error Response",
                         description=f"The server returned detailed error information (stack traces, file paths, or framework details) when triggered with a {trigger_type} request. This information helps attackers understand the server's technology stack and find further vulnerabilities.",
                         remediation="Configure custom error pages that show generic messages to users. Disable debug mode in production. Log detailed errors server-side only.",
                         url=self._url(path),

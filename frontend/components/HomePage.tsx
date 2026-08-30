@@ -14,10 +14,6 @@ import RectifyPopup from "./RectifyPopup";
 import ExportDropdown, { type ExportFormat } from "./ExportDropdown";
 import ToastContainer, { showToast } from "./Toast";
 import {
-  formatHTML,
-  exportZip,
-  exportEJSProject,
-  scrapeAndExport,
   createScan,
   createPrScan,
   getScan,

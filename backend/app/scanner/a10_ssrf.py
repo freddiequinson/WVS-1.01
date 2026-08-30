@@ -1,5 +1,4 @@
 import asyncio
-import re
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from bs4 import BeautifulSoup

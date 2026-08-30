@@ -1,7 +1,6 @@
-import asyncio
 
 import httpx
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -9,7 +8,6 @@ from app.database import get_db
 from app.models import Scan
 from app.schemas import ScanCreate, ScanResponse
 from app.services.scan_orchestrator import run_scan
-from app.websocket.scan_progress import progress_manager
 
 router = APIRouter(prefix="/api/scans", tags=["scans"])
 
@@ -31,8 +29,8 @@ async def create_scan(
     # Validate URL is reachable
     try:
         async with httpx.AsyncClient(timeout=5, follow_redirects=True) as client:
-            resp = await client.head(target_url, follow_redirects=True)
-    except httpx.RequestError as e:
+            await client.head(target_url, follow_redirects=True)
+    except httpx.RequestError:
         raise HTTPException(
             status_code=422,
             detail="Cannot reach target URL. Check the URL and try again.",

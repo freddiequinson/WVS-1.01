@@ -269,6 +269,8 @@ const ChatGPTAttachmentUI: FC = () => {
       <div className="flex items-center gap-2 overflow-hidden rounded-2xl border bg-secondary dark:bg-white/5">
         <AuiIf condition={(s) => s.attachment.type === "image"}>
           {src ? (
+            // Object URLs are local attachment previews and cannot use Next image optimization.
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               className="size-32 rounded-md object-cover"
               alt="Attachment"

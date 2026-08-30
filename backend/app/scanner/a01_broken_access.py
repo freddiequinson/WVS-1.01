@@ -120,7 +120,7 @@ class BrokenAccessControlScanner(BaseScannerModule):
                     severity=Severity.MEDIUM,
                     title=f"HTTP {method} Method Allowed on Root",
                     description=f"The server accepted an HTTP {method} request on the root URL and returned 200 OK. This may indicate overly permissive method handling.",
-                    remediation=f"Restrict HTTP methods to only those required (typically GET and POST). Return 405 Method Not Allowed for unsupported methods.",
+                    remediation="Restrict HTTP methods to only those required (typically GET and POST). Return 405 Method Not Allowed for unsupported methods.",
                     evidence=f"HTTP {method} returned status {resp.status_code}",
                     confidence=Confidence.LOW,
                 ))

@@ -137,7 +137,7 @@ class CryptographicFailuresScanner(BaseScannerModule):
                 title="Missing HTTP Strict Transport Security (HSTS) Header",
                 description="The server does not send the Strict-Transport-Security header. Without HSTS, browsers may still attempt insecure HTTP connections, making users vulnerable to downgrade attacks.",
                 remediation="Add the header: Strict-Transport-Security: max-age=31536000; includeSubDomains",
-                evidence=f"Response headers do not include Strict-Transport-Security",
+                evidence="Response headers do not include Strict-Transport-Security",
                 confidence=Confidence.HIGH,
             )]
 

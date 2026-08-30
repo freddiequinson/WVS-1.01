@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from app.sast.base import ScanFinding, ScanSnapshot
-from app.sast.diff_engine import DiffResult, compare_findings
+from app.sast.diff_engine import compare_findings
 from app.sast.normalize import (
     normalize_gitleaks,
     normalize_npm_audit,
