@@ -14,7 +14,9 @@ This repository is a portfolio release, not a hosted security service. Run it on
 - JSON, CSV, Markdown, and PDF evidence exports.
 - Optional AI explanation and remediation assistance. Core scanning and reporting still work without an AI key.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the component and data-flow model and [THREAT_MODEL.md](THREAT_MODEL.md) for the operating boundary and known limitations.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the component and data-flow model,
+[THREAT_MODEL.md](THREAT_MODEL.md) for the operating boundary and known limitations, and
+[PROVENANCE.md](PROVENANCE.md) for the release-history preservation record.
 
 ## Requirements
 
@@ -92,7 +94,7 @@ CI runs the same backend and frontend gates and scans the complete Git history f
 
 ## Provenance
 
-This standalone portfolio release is maintained by Fredrick Agyare with documented permission to publish the project. The sanitized mirror preserves all 67 original commits, all six contributor identities, the three original branches, and the original pull-request refs. Secret-bearing training paths were removed from the release history; the authorised archival mirror remains private.
+This standalone portfolio release is maintained by Fredrick Agyare with documented permission to publish the project. The sanitized mirror preserves all 67 original commits, all six contributor identities, the three original branches, and the original pull-request refs. GitHub reserves its pull-ref namespace, so those refs are also exposed as `archive/pull-*` branches for a complete standalone transfer. Secret-bearing training paths were removed from the release history; the authorised archival mirror remains private.
 
 The preserved Git history is the source of truth for individual contributions. This README does not present the project as sole-authored work.
 
